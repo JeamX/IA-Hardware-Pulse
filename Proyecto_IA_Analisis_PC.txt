@@ -1,0 +1,702 @@
+ASIGNATURA: DESARROLLO DE UNA IA PARA EL ANÁLISIS Y RECOMENDACIÓN DE HARDWARE Y SOFTWARE
+
+Programa educativo: Tecnología de la Información e Innovación
+Cuatrimestre: Cuarto
+Institución: Universidad Tecnológica del Estado de Zacatecas
+
+1. PRESENTACIÓN
+
+El proyecto consiste en diseñar y desarrollar una aplicación inteligente
+capaz de analizar las características de una computadora, identificar
+sus componentes de hardware y evaluar su capacidad para ejecutar
+programas, aplicaciones y videojuegos indicados por el usuario.
+
+La solución utilizará técnicas de inteligencia artificial y una base de
+conocimiento técnico para interpretar información del equipo, como
+procesador, tarjeta gráfica, memoria RAM, almacenamiento, sistema
+operativo y otros datos relevantes. A partir de ese análisis, generará
+recomendaciones de actualización con componentes específicos y
+compatibles, considerando el presupuesto, las limitaciones físicas y
+técnicas del equipo y las necesidades del usuario.
+
+Además, permitirá buscar un software o videojuego y comparar sus
+requisitos mínimos y recomendados con las características reales de la
+computadora. El resultado no será únicamente un “sí” o “no”: la
+aplicación estimará si el programa puede ejecutarse y propondrá una
+calidad de uso razonable, por ejemplo, resolución, calidad gráfica y
+rendimiento esperado, indicando cuando la estimación sea aproximada.
+
+El sistema deberá diferenciar los datos detectados automáticamente de
+los datos proporcionados por el usuario o inferidos por la IA. También
+deberá comunicar sus limitaciones y evitar asegurar compatibilidades o
+niveles de rendimiento que no pueda comprobar.
+
+2. PROPÓSITO GENERAL
+
+Desarrollar una aplicación inteligente que analice los componentes de
+una computadora, evalúe su compatibilidad y capacidad para ejecutar
+software seleccionado por el usuario y recomiende actualizaciones de
+hardware específicas, justificadas y acordes con sus necesidades y
+presupuesto.
+
+3. COMPETENCIA DEL PROYECTO
+
+Diseñar, desarrollar y evaluar un sistema basado en inteligencia
+artificial que recopile y procese información de hardware, consulte
+requisitos de software, compare capacidades técnicas, identifique
+posibles cuellos de botella y genere recomendaciones de actualización
+fundamentadas en compatibilidad, rendimiento, costo y utilidad.
+
+4. RESULTADOS DE APRENDIZAJE
+
+Al finalizar el proyecto, el estudiante será capaz de:
+
+-   Identificar los componentes principales de una computadora y sus
+    características técnicas.
+-   Obtener información del hardware mediante herramientas del sistema
+    operativo o módulos de diagnóstico.
+-   Interpretar especificaciones de CPU, GPU, RAM, almacenamiento, placa
+    base y fuente de poder cuando exista información disponible.
+-   Diseñar una base de datos de componentes y requisitos de software.
+-   Consultar y validar requisitos mínimos y recomendados de
+    aplicaciones y videojuegos.
+-   Comparar las capacidades de un equipo con los requisitos del
+    software solicitado.
+-   Estimar escenarios de ejecución y niveles de calidad manejables,
+    explicando el grado de confianza de la estimación.
+-   Detectar limitaciones y posibles cuellos de botella.
+-   Recomendar componentes concretos y compatibles para una
+    actualización.
+-   Considerar presupuesto, disponibilidad, consumo eléctrico,
+    dimensiones y compatibilidad física.
+-   Diseñar una interfaz que presente resultados comprensibles para
+    usuarios no especializados.
+-   Evaluar la precisión de las recomendaciones mediante pruebas y casos
+    de referencia.
+-   Proteger la información del usuario y solicitar únicamente los
+    permisos necesarios.
+
+5. UNIDADES DE APRENDIZAJE
+
+UNIDAD I. FUNDAMENTOS DEL HARDWARE Y DIAGNÓSTICO DE COMPUTADORAS
+
+Objetivo:
+
+Reconocer los componentes de una computadora, comprender sus
+características y establecer los métodos para obtener información
+confiable del equipo.
+
+Contenidos:
+
+-   Conceptos básicos de arquitectura de computadoras.
+-   Diferencias entre computadoras de escritorio y portátiles.
+-   Procesador (CPU): fabricante, modelo, núcleos, hilos, frecuencia y
+    generación.
+-   Tarjeta gráfica (GPU): modelo, memoria de video, arquitectura y tipo
+    de GPU.
+-   Memoria RAM: capacidad, tipo, velocidad, módulos y configuración.
+-   Almacenamiento: HDD, SSD SATA y SSD NVMe.
+-   Tarjeta madre: modelo, chipset, socket y compatibilidad.
+-   Fuente de poder: potencia, conectores y certificación, cuando
+    aplique.
+-   Sistema operativo, versión y arquitectura.
+-   Controladores y DirectX u otras interfaces gráficas.
+-   Sensores, temperaturas y consumo energético, cuando estén
+    disponibles.
+-   Diferencia entre especificaciones detectadas, declaradas e
+    inferidas.
+-   Herramientas de diagnóstico y monitoreo.
+-   Requisitos funcionales y no funcionales del sistema.
+
+Actividades:
+
+-   Identificar manualmente los componentes de una computadora.
+-   Consultar las especificaciones del equipo desde el sistema
+    operativo.
+-   Comparar la información de dos herramientas de diagnóstico.
+-   Registrar modelo, capacidad y características de cada componente.
+-   Elaborar una ficha técnica del equipo.
+-   Identificar qué datos pueden obtenerse automáticamente y cuáles
+    requieren confirmación del usuario.
+
+Producto:
+
+Ficha técnica digital de una computadora y documento de requerimientos
+para el módulo de diagnóstico.
+
+UNIDAD II. RECOLECCIÓN, PROCESAMIENTO Y ORGANIZACIÓN DE DATOS
+
+Objetivo:
+
+Implementar mecanismos para recopilar, normalizar y almacenar la
+información del equipo y los datos técnicos necesarios para el análisis.
+
+Contenidos:
+
+-   Fuentes de información del sistema operativo.
+-   Lectura de información mediante bibliotecas, comandos o interfaces
+    del sistema.
+-   WMI y CIM en Windows, cuando corresponda.
+-   Información del sistema en Linux mediante herramientas disponibles.
+-   Detección de CPU, GPU, RAM, discos y sistema operativo.
+-   Identificadores de fabricantes y modelos.
+-   Normalización de nombres de componentes.
+-   Unidades de medida: GB, MB, MHz, GHz, TB y watts.
+-   Manejo de datos faltantes, desconocidos o contradictorios.
+-   Estructuras de datos y formatos JSON.
+-   Bases de datos relacionales o documentales.
+-   Diseño de catálogos de hardware.
+-   Registro de fecha y origen de los datos.
+-   Validación y actualización de información.
+
+Ejemplo conceptual de ficha del equipo:
+
+{ “procesador”: { “modelo”: “Modelo detectado”, “nucleos”: 4, “hilos”: 8
+}, “grafica”: { “modelo”: “GPU detectada”, “memoria_video_gb”: 2 },
+“ram_gb”: 8, “almacenamiento”: { “tipo”: “SSD”, “capacidad_gb”: 256 },
+“sistema_operativo”: “Windows 11 de 64 bits” }
+
+Los valores del ejemplo son ilustrativos. La aplicación deberá almacenar
+los datos reales obtenidos del equipo y señalar los campos que no haya
+podido detectar.
+
+Actividades:
+
+-   Crear un módulo que obtenga información del equipo.
+-   Convertir los datos recolectados a una estructura uniforme.
+-   Guardar la ficha técnica en una base de datos.
+-   Validar campos vacíos, valores fuera de rango y modelos no
+    identificados.
+-   Permitir que el usuario corrija o complete información detectada
+    incorrectamente.
+-   Diseñar un historial de análisis por computadora.
+
+Producto:
+
+Módulo funcional de detección y almacenamiento de componentes.
+
+UNIDAD III. INTELIGENCIA ARTIFICIAL Y BASE DE CONOCIMIENTO DE HARDWARE
+
+Objetivo:
+
+Construir una base de conocimiento y un mecanismo de análisis que
+permita interpretar las características del equipo y generar
+conclusiones fundamentadas.
+
+Contenidos:
+
+-   Conceptos básicos de inteligencia artificial.
+-   Diferencias entre IA generativa, modelos predictivos y sistemas
+    basados en reglas.
+-   Uso de modelos de lenguaje como apoyo para interpretar consultas y
+    explicar resultados.
+-   Bases de conocimiento de componentes.
+-   Catálogo de procesadores y tarjetas gráficas.
+-   Generaciones, arquitecturas y familias de hardware.
+-   Relaciones de compatibilidad entre componentes.
+-   Reglas técnicas y restricciones.
+-   Identificación de cuellos de botella.
+-   Comparación relativa de rendimiento.
+-   Calidad, procedencia y actualización de los datos.
+-   Incertidumbre y confianza de las estimaciones.
+-   Prevención de respuestas inventadas o no verificadas.
+-   Separación entre datos confirmados, estimaciones y recomendaciones.
+
+Funcionamiento esperado:
+
+1.  Recibir la ficha técnica de la computadora.
+2.  Verificar que los datos estén completos y sean coherentes.
+3.  Identificar los modelos de los componentes.
+4.  Consultar la base de conocimiento.
+5.  Analizar las relaciones y posibles limitaciones entre CPU, GPU, RAM
+    y almacenamiento.
+6.  Determinar qué información adicional hace falta.
+7.  Generar un diagnóstico explicado y sustentado en los datos
+    disponibles.
+
+Buenas prácticas:
+
+-   No asumir que dos componentes son compatibles únicamente porque
+    tienen nombres similares.
+-   No inventar modelos, precios, benchmarks ni especificaciones.
+-   Registrar la fuente y la fecha de consulta de los datos.
+-   Indicar cuando una conclusión sea una estimación.
+-   Solicitar confirmación antes de utilizar información detectada con
+    poca confianza.
+-   Evitar recomendar una actualización si no se conocen los requisitos
+    esenciales de compatibilidad.
+
+Actividades:
+
+-   Diseñar un catálogo de procesadores y tarjetas gráficas.
+-   Crear reglas para identificar limitaciones de memoria, procesador y
+    gráficos.
+-   Probar consultas de usuarios con diferentes configuraciones.
+-   Comparar los resultados de reglas técnicas con explicaciones
+    generadas por IA.
+-   Evaluar respuestas incorrectas o incompletas y ajustar la base de
+    conocimiento.
+
+Producto:
+
+Base de conocimiento inicial y módulo de diagnóstico inteligente.
+
+UNIDAD IV. ANÁLISIS DE SOFTWARE Y ESTIMACIÓN DE RENDIMIENTO
+
+Objetivo:
+
+Comparar los componentes de la computadora con los requisitos de
+aplicaciones y videojuegos para estimar si pueden ejecutarse y bajo qué
+condiciones de calidad.
+
+Contenidos:
+
+-   Requisitos mínimos y recomendados.
+-   Requisitos de CPU, GPU, RAM, almacenamiento y sistema operativo.
+-   Diferencias entre requisitos oficiales y rendimiento observado.
+-   Fuentes de información de software y videojuegos.
+-   Compatibilidad de arquitectura y versiones.
+-   Comparación entre hardware del usuario y hardware requerido.
+-   Rendimiento por resolución.
+-   Calidad gráfica baja, media, alta y ultra.
+-   Frecuencia de cuadros por segundo (FPS).
+-   Uso de memoria RAM y memoria de video.
+-   Tiempos de carga y espacio disponible.
+-   Limitaciones térmicas y energéticas.
+-   Optimización y escalado de resolución.
+-   Clasificación de resultados y nivel de confianza.
+-   Diferencia entre poder iniciar un programa y ejecutarlo de manera
+    fluida.
+
+Clasificación sugerida de resultados:
+
+-   No compatible: existe una incompatibilidad técnica importante o no
+    se cumple un requisito indispensable.
+-   No recomendable: puede iniciar, pero el rendimiento esperado sería
+    insuficiente o la experiencia sería deficiente.
+-   Ejecutable con limitaciones: puede funcionar con ajustes bajos,
+    resolución reducida u otras restricciones.
+-   Ejecutable de forma manejable: se espera un funcionamiento razonable
+    con una configuración moderada.
+-   Buen rendimiento esperado: el equipo supera de forma suficiente los
+    requisitos y existen datos que respaldan la estimación.
+-   Información insuficiente: faltan datos para emitir una conclusión
+    confiable.
+
+La aplicación deberá evitar prometer un número exacto de FPS cuando no
+cuente con pruebas comparables. Si ofrece un rango estimado, deberá
+explicar de dónde proviene y qué factores pueden modificarlo.
+
+Flujo de análisis de software:
+
+1.  El usuario escribe o selecciona el nombre del programa o videojuego.
+2.  El sistema identifica la versión solicitada.
+3.  Consulta los requisitos mínimos y recomendados en fuentes
+    registradas.
+4.  Compara los requisitos con la ficha técnica del equipo.
+5.  Analiza CPU, GPU, RAM, almacenamiento y sistema operativo.
+6.  Detecta el componente que puede limitar más el funcionamiento.
+7.  Estima la configuración de calidad más razonable.
+8.  Presenta el resultado, sus motivos y el nivel de confianza.
+9.  Permite comparar otro programa o modificar la configuración
+    propuesta.
+
+Ejemplo conceptual de resultado:
+
+Software solicitado: videojuego de ejemplo.
+
+-   Compatibilidad: ejecutable con limitaciones.
+-   Resolución sugerida: 1280 × 720.
+-   Calidad gráfica sugerida: baja.
+-   Texturas: bajas o medias, según la memoria de video disponible.
+-   Rendimiento: estimación aproximada; no equivale a una prueba real.
+-   Posible limitación: tarjeta gráfica.
+-   Recomendación: reducir sombras, efectos y distancia de dibujado.
+
+Los valores anteriores únicamente ilustran la presentación. El sistema
+deberá calcular cada resultado a partir de la información real del
+equipo y del software.
+
+Actividades:
+
+-   Registrar requisitos de varios programas y videojuegos.
+-   Crear una búsqueda por nombre y versión.
+-   Comparar equipos de prueba con los requisitos registrados.
+-   Probar diferentes perfiles de calidad y resolución.
+-   Revisar si las estimaciones coinciden con pruebas reales
+    disponibles.
+-   Documentar casos en los que no sea posible determinar el
+    rendimiento.
+
+Producto:
+
+Módulo de comparación de software con diagnóstico de compatibilidad y
+configuración sugerida.
+
+UNIDAD V. RECOMENDACIÓN DE ACTUALIZACIONES Y COMPATIBILIDAD DE COMPONENTES
+
+Objetivo:
+
+Generar recomendaciones de actualización con modelos concretos de
+hardware, comprobando su compatibilidad y justificando la mejora
+esperada.
+
+Contenidos:
+
+-   Identificación de componentes que limitan el rendimiento.
+-   Diferencia entre actualización necesaria y actualización opcional.
+-   Compatibilidad de procesadores con socket, chipset y BIOS.
+-   Compatibilidad de memoria RAM: tipo, capacidad, frecuencia y
+    ranuras.
+-   Compatibilidad de tarjetas gráficas con placa base y gabinete.
+-   Longitud y dimensiones de tarjetas gráficas.
+-   Potencia y conectores de la fuente de poder.
+-   Compatibilidad de unidades SATA y NVMe.
+-   Límites de actualización en computadoras portátiles.
+-   Componentes soldados y piezas no reemplazables.
+-   Comparación de rendimiento antes y después de actualizar.
+-   Presupuesto y relación costo-beneficio.
+-   Disponibilidad, precios y vigencia de la información.
+-   Alternativas de actualización por niveles.
+-   Riesgos de compatibilidad y necesidad de revisión manual.
+
+Criterios para recomendar componentes:
+
+La IA deberá considerar, como mínimo:
+
+1.  El componente actual y su modelo exacto.
+2.  La placa base, socket, chipset y versión de BIOS, cuando
+    corresponda.
+3.  La capacidad eléctrica y conectores disponibles.
+4.  Las dimensiones y el espacio físico del gabinete.
+5.  La compatibilidad de memoria y almacenamiento.
+6.  El presupuesto indicado por el usuario.
+7.  El software que desea ejecutar.
+8.  La mejora que se espera obtener.
+9.  Si el equipo permite realmente sustituir el componente.
+
+Las recomendaciones deberán incluir marca, modelo específico,
+características relevantes, motivo de la recomendación, compatibilidad
+comprobada o pendiente de comprobar y una alternativa de menor costo
+cuando exista.
+
+Ejemplo conceptual de recomendación:
+
+Situación detectada: memoria RAM insuficiente para el uso indicado.
+
+-   Componente actual: 8 GB de RAM.
+-   Actualización sugerida: ampliar a 16 GB, siempre que el equipo
+    admita esa capacidad.
+-   Tipo de memoria: el que corresponda al modelo exacto de placa base o
+    portátil.
+-   Compatibilidad: pendiente de verificar número de ranuras, memoria
+    instalada y capacidad máxima.
+-   Beneficio esperado: mayor margen para ejecutar varias aplicaciones y
+    reducir limitaciones por falta de memoria.
+-   Advertencia: no comprar el componente hasta confirmar el modelo y
+    las especificaciones del equipo.
+
+El sistema no deberá presentar una pieza como compatible si no cuenta
+con datos suficientes para comprobarlo.
+
+Actividades:
+
+-   Diseñar reglas de compatibilidad para CPU, RAM, GPU y
+    almacenamiento.
+-   Crear perfiles de presupuesto.
+-   Generar tres alternativas: económica, equilibrada y de mayor
+    rendimiento.
+-   Comparar el rendimiento esperado antes y después de la
+    actualización.
+-   Identificar actualizaciones imposibles o poco convenientes.
+-   Validar recomendaciones con fichas técnicas de fabricantes.
+
+Producto:
+
+Módulo de recomendación de actualizaciones con componentes específicos,
+justificación y verificación de compatibilidad.
+
+UNIDAD VI. INTERFAZ, PRUEBAS, SEGURIDAD Y PROYECTO INTEGRADOR
+
+Objetivo:
+
+Integrar los módulos del sistema en una aplicación funcional,
+comprensible y segura, y evaluar la calidad de sus análisis y
+recomendaciones.
+
+Contenidos:
+
+-   Diseño de interfaces centradas en el usuario.
+-   Panel principal y ficha técnica del equipo.
+-   Visualización de componentes y estado del diagnóstico.
+-   Buscador de software y videojuegos.
+-   Comparación de requisitos.
+-   Presentación de recomendaciones y alternativas.
+-   Historial de análisis.
+-   Validación de entradas y manejo de errores.
+-   Pruebas unitarias y funcionales.
+-   Pruebas con diferentes configuraciones de hardware.
+-   Comparación de estimaciones con pruebas reales.
+-   Evaluación de precisión y utilidad de las recomendaciones.
+-   Protección de datos y privacidad.
+-   Permisos mínimos necesarios para el diagnóstico.
+-   Registro de fuentes, fechas y versiones de los datos.
+-   Documentación técnica y manual de usuario.
+
+Pruebas sugeridas:
+
+-   Equipo con procesador y gráficos integrados.
+-   Equipo con tarjeta gráfica dedicada.
+-   Equipo con poca memoria RAM.
+-   Equipo con almacenamiento HDD.
+-   Computadora portátil con componentes no reemplazables.
+-   Equipo con información incompleta o modelos desconocidos.
+-   Software que cumple los requisitos mínimos, pero no los
+    recomendados.
+-   Software para el que no existen datos de rendimiento confiables.
+
+Producto:
+
+Aplicación integrada, documentada y acompañada de evidencias de pruebas.
+
+6. PROYECTO INTEGRADOR
+
+Título: Sistema inteligente para el análisis de computadoras y recomendación de hardware y software.
+
+Descripción:
+
+El estudiante desarrollará una aplicación que permita analizar una
+computadora y generar un diagnóstico detallado de sus componentes. El
+usuario podrá consultar qué programas y videojuegos puede ejecutar,
+conocer una configuración de calidad manejable y recibir recomendaciones
+de actualización con modelos concretos.
+
+La aplicación deberá utilizar información técnica verificable, comparar
+requisitos y explicar las razones de cada conclusión. También deberá
+señalar las limitaciones del análisis, especialmente cuando no pueda
+detectar un componente, comprobar una compatibilidad o estimar el
+rendimiento con suficiente precisión.
+
+Funciones principales:
+
+-   Detección automática de los componentes disponibles.
+-   Edición manual de datos que no se detecten correctamente.
+-   Ficha técnica completa del equipo.
+-   Identificación de posibles cuellos de botella.
+-   Búsqueda de programas y videojuegos.
+-   Comparación con requisitos mínimos y recomendados.
+-   Estimación de calidad gráfica y resolución manejables.
+-   Recomendaciones de actualización con modelos específicos.
+-   Verificación de compatibilidad antes de recomendar una compra.
+-   Comparación de alternativas según presupuesto.
+-   Historial de diagnósticos y consultas.
+-   Explicación de resultados y fuentes consultadas.
+
+Requisitos mínimos:
+
+-   Módulo de recopilación de información del hardware.
+-   Base de datos o catálogo de componentes.
+-   Ficha técnica del equipo.
+-   Buscador de software.
+-   Base de datos de requisitos mínimos y recomendados.
+-   Comparador de requisitos y componentes.
+-   Clasificación de compatibilidad y rendimiento estimado.
+-   Recomendación de al menos un componente cuando exista una mejora
+    justificada.
+-   Verificación o advertencia explícita de compatibilidad.
+-   Interfaz para mostrar resultados.
+-   Manejo de información faltante y errores.
+-   Pruebas con diferentes equipos o configuraciones.
+-   Documentación técnica y manual de usuario.
+
+Ejemplo de uso:
+
+1.  El usuario abre la aplicación y ejecuta el análisis de su
+    computadora.
+2.  El sistema obtiene los modelos de CPU, GPU, RAM, almacenamiento y
+    sistema operativo.
+3.  La aplicación presenta la ficha técnica y solicita confirmar los
+    datos dudosos.
+4.  El usuario busca un videojuego o programa y selecciona su versión.
+5.  La IA consulta los requisitos y los compara con el equipo.
+6.  El sistema indica si es incompatible, no recomendable, ejecutable
+    con limitaciones o manejable.
+7.  La aplicación propone resolución y calidad gráfica razonables, si
+    cuenta con información suficiente.
+8.  El usuario solicita mejorar el equipo.
+9.  La IA identifica el componente que conviene actualizar y presenta
+    modelos compatibles o indica qué datos faltan para verificarlos.
+10. El usuario compara las alternativas según su presupuesto.
+
+7. METODOLOGÍA DE ENSEÑANZA-APRENDIZAJE
+
+El proyecto se desarrollará mediante aprendizaje basado en proyectos.
+Cada unidad combinará investigación técnica, explicación, demostración,
+práctica guiada, programación, pruebas y revisión de resultados.
+
+Proceso sugerido:
+
+1.  Identificar las necesidades de los usuarios.
+2.  Definir el alcance y los requerimientos del sistema.
+3.  Investigar los componentes de hardware y sus especificaciones.
+4.  Diseñar el método de recopilación de información.
+5.  Construir la base de datos de componentes y software.
+6.  Implementar el módulo de diagnóstico.
+7.  Desarrollar el motor de comparación y análisis.
+8.  Incorporar la IA para interpretar consultas y explicar resultados.
+9.  Implementar las recomendaciones y reglas de compatibilidad.
+10. Diseñar la interfaz de usuario.
+11. Probar con diferentes computadoras y programas.
+12. Medir la precisión, documentar limitaciones y presentar el proyecto.
+
+8. PRÁCTICAS SUGERIDAS
+
+-   Consultar el modelo de procesador desde el sistema operativo.
+-   Obtener información de RAM y almacenamiento.
+-   Identificar una GPU integrada y una dedicada.
+-   Crear una ficha técnica en formato JSON.
+-   Diseñar una base de datos de procesadores y tarjetas gráficas.
+-   Registrar requisitos mínimos y recomendados de un programa.
+-   Comparar dos computadoras frente al mismo videojuego.
+-   Clasificar resultados según la capacidad del equipo.
+-   Diseñar una pantalla de diagnóstico.
+-   Detectar un posible cuello de botella.
+-   Recomendar una ampliación de RAM con compatibilidad verificada.
+-   Comparar dos tarjetas gráficas considerando fuente de poder y
+    dimensiones.
+-   Crear perfiles de actualización según presupuesto.
+-   Evaluar las estimaciones frente a pruebas reales.
+-   Generar un reporte técnico del equipo.
+
+9. EVALUACIÓN SUGERIDA
+
+-   Investigación y documentación de hardware: 15 por ciento.
+-   Recolección y organización de datos: 15 por ciento.
+-   Base de conocimiento e inteligencia artificial: 20 por ciento.
+-   Comparación de software y estimación de rendimiento: 20 por ciento.
+-   Recomendaciones y compatibilidad de componentes: 15 por ciento.
+-   Interfaz, pruebas, seguridad y documentación: 15 por ciento.
+
+Criterios:
+
+-   La información del equipo se obtiene y presenta correctamente.
+-   Los datos desconocidos se identifican como tales.
+-   La base de datos utiliza información técnica consistente.
+-   Los requisitos del software corresponden a la versión consultada.
+-   Las comparaciones consideran los componentes relevantes.
+-   Las estimaciones explican sus limitaciones y nivel de confianza.
+-   Las recomendaciones incluyen modelos concretos cuando hay
+    información suficiente.
+-   La compatibilidad se verifica o se indica claramente como pendiente.
+-   Las alternativas consideran presupuesto y utilidad.
+-   La interfaz presenta los resultados de manera comprensible.
+-   Existen pruebas con diferentes configuraciones.
+-   Se protege la información del usuario.
+
+10. RECURSOS DIDÁCTICOS
+
+-   Computadoras de escritorio y portátiles para pruebas.
+-   Sistemas operativos Windows y/o Linux.
+-   Herramientas de diagnóstico de hardware.
+-   Entorno de desarrollo y editor de código.
+-   Lenguaje de programación seleccionado para la aplicación.
+-   Bibliotecas para obtener información del sistema.
+-   Base de datos local o servicio de almacenamiento.
+-   Catálogos y fichas técnicas de fabricantes.
+-   Documentación oficial de procesadores, tarjetas gráficas, memorias y
+    placas base.
+-   Fuentes de requisitos oficiales de aplicaciones y videojuegos.
+-   Herramientas de pruebas y monitoreo de rendimiento.
+-   Modelo de IA o servicio de inferencia, si el alcance y los recursos
+    lo permiten.
+-   Conexión a internet para consultar información actualizada.
+
+11. GLOSARIO BÁSICO
+
+Hardware: componentes físicos que forman una computadora.
+
+CPU: unidad central de procesamiento que ejecuta instrucciones y realiza
+operaciones generales.
+
+GPU: procesador gráfico encargado de acelerar tareas visuales y cálculos
+paralelos.
+
+RAM: memoria temporal utilizada por el sistema y los programas mientras
+están en ejecución.
+
+VRAM: memoria de video utilizada principalmente por la GPU.
+
+SSD: unidad de almacenamiento de estado sólido.
+
+HDD: unidad de almacenamiento magnético.
+
+Placa base: tarjeta principal que conecta los componentes de la
+computadora.
+
+Socket: conexión física y eléctrica donde se instala un procesador
+compatible.
+
+Chipset: conjunto de componentes de la placa base que administra
+distintas funciones y conexiones.
+
+BIOS/UEFI: firmware que inicializa y configura el hardware durante el
+arranque.
+
+Cuello de botella: limitación de un componente que reduce el rendimiento
+general en una tarea determinada.
+
+Benchmark: prueba utilizada para medir y comparar el rendimiento de un
+componente o sistema.
+
+FPS: cuadros por segundo que muestra una aplicación o videojuego.
+
+Requisitos mínimos: especificaciones básicas indicadas para ejecutar un
+programa.
+
+Requisitos recomendados: especificaciones sugeridas para una experiencia
+de uso más adecuada.
+
+Compatibilidad: capacidad de dos o más componentes o programas para
+funcionar correctamente en conjunto.
+
+IA: sistema computacional que realiza tareas que requieren capacidades
+como interpretación, clasificación, predicción o generación de
+contenido.
+
+Base de conocimiento: conjunto organizado de datos y reglas que utiliza
+el sistema para realizar análisis.
+
+Estimación: resultado aproximado basado en datos disponibles; no
+equivale necesariamente a una medición real.
+
+Confianza: indicador del grado de respaldo que tienen los datos y la
+conclusión generada.
+
+12. RECOMENDACIONES PARA EL DESARROLLO
+
+-   Comenzar por detectar correctamente los componentes antes de
+    integrar la IA.
+-   Mantener separadas la recopilación de datos, la base de conocimiento
+    y la generación de recomendaciones.
+-   Utilizar modelos exactos y no únicamente nombres generales como
+    “Core i5” o “GeForce”.
+-   Registrar la fuente y fecha de cada especificación o requisito.
+-   No confundir requisitos mínimos con garantía de buen rendimiento.
+-   No inventar FPS ni asegurar que un videojuego funcionará
+    perfectamente.
+-   Considerar que el rendimiento puede variar por temperatura,
+    controladores, energía, procesos en segundo plano y configuración.
+-   Comprobar las limitaciones de actualización de las computadoras
+    portátiles.
+-   Verificar socket, BIOS, memoria, fuente de poder y dimensiones antes
+    de recomendar piezas.
+-   Mostrar alternativas y explicar sus ventajas y desventajas.
+-   Permitir que el usuario confirme o corrija los datos detectados.
+-   Solicitar únicamente los permisos necesarios para analizar el
+    equipo.
+-   Proteger los datos técnicos y no recopilar información personal que
+    no sea necesaria.
+-   Probar el sistema con equipos reales y comparar sus estimaciones con
+    resultados medidos.
+-   Indicar con claridad cuando la información disponible no permita
+    emitir una recomendación confiable.
